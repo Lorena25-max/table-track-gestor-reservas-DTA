@@ -1,17 +1,26 @@
+import Navbar from '../components/layout/Navbar'
+
 function Panel() {
-  const user = JSON.parse(localStorage.getItem('host'))
-
   return (
-    <div className="min-h-screen bg-gray-100 p-8">
-      <div className="bg-white p-6 rounded-2xl shadow">
-        <h1 className="text-2xl font-bold mb-2">
-          Bienvenido {user.nombre}
-        </h1>
+    <div className="min-h-screen bg-gray-100">
+      
+      <Navbar />
 
-        <p className="text-gray-600">
-          Turno: {user.turno}
-        </p>
-      </div>
+      <main className="max-w-7xl mx-auto p-4 md:p-6">
+        
+        <section className="bg-white rounded-2xl shadow-sm p-6 border border-gray-200">
+          
+          <h2 className="text-2xl font-bold text-gray-800 mb-2">
+            Panel de Reservas
+          </h2>
+
+          <p className="text-gray-500">
+            Aquí podrás gestionar todas las reservas del restaurante.
+          </p>
+
+        </section>
+
+      </main>
     </div>
   )
 }
