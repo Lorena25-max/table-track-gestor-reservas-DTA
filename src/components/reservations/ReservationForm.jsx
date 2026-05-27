@@ -14,6 +14,7 @@ function ReservationForm({
   }
 
   const [formData, setFormData] = useState(initialState)
+  const [loading, setLoading] = useState(false)
 
   useEffect(() => {
     if (editingReservation) {
@@ -36,10 +37,9 @@ function ReservationForm({
     })
   }
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
 
-    // VALIDACIONES
     if (!formData.nombreCliente.trim()) {
       return Swal.fire({
         icon: 'warning',
@@ -50,37 +50,36 @@ function ReservationForm({
     if (!formData.fechaHora) {
       return Swal.fire({
         icon: 'warning',
-        title: 'Fecha y hora requerida',
+        title: 'Fecha requerida',
       })
     }
 
     if (Number(formData.cantidadPersonas) <= 0) {
       return Swal.fire({
         icon: 'warning',
-        title: 'Cantidad de personas inválida',
+        title: 'Cantidad inválida',
       })
     }
 
-    // ENVIAR DATOS AL PADRE (Panel)
-    onSubmit({
+    setLoading(true)
+
+    await onSubmit({
       ...formData,
       cantidadPersonas: Number(formData.cantidadPersonas),
     })
 
-    // RESET FORM
     setFormData(initialState)
 
-    if (clearEdit) {
-      clearEdit()
-    }
+    if (clearEdit) clearEdit()
 
-    // ALERTA DE ÉXITO
+    setLoading(false)
+
     Swal.fire({
       icon: 'success',
       title: editingReservation
         ? 'Reserva actualizada'
         : 'Reserva creada',
-      timer: 1500,
+      timer: 1200,
       showConfirmButton: false,
     })
   }
@@ -137,9 +136,17 @@ function ReservationForm({
 
       <button
         type="submit"
-        className="mt-5 bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-xl font-medium"
+        disabled={loading}
+        className={`mt-5 px-6 py-3 rounded-xl text-white font-medium transition
+          ${
+            loading
+              ? 'bg-blue-400'
+              : 'bg-blue-600 hover:bg-blue-700'
+          }`}
       >
-        {editingReservation
+        {loading
+          ? 'Procesando...'
+          : editingReservation
           ? 'Actualizar Reserva'
           : 'Crear Reserva'}
       </button>
